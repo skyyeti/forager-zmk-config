@@ -30,9 +30,9 @@ Bluetooth:
 Push to `main`, or run the workflow manually from the Actions tab. When the run finishes,
 download the `firmware` artifact. It contains:
 
-- `forager_left rgbled_adapter-seeeduino_xiao_ble-zmk.uf2`: left half (main half, has ZMK Studio)
-- `forager_right rgbled_adapter-seeeduino_xiao_ble-zmk.uf2`: right half
-- `settings_reset-seeeduino_xiao_ble-zmk.uf2`: wipes pairings and saved settings
+- `forager_left.uf2`: left half (main half, has ZMK Studio)
+- `forager_right.uf2`: right half
+- `settings_reset.uf2`: wipes pairings and saved settings
 
 ## Flash
 
