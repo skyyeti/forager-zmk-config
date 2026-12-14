@@ -1,6 +1,6 @@
 # forager-zmk-config
 
-ZMK firmware for Mark's Forager (34-key wireless split, Seeed XIAO nRF52840, Choc v1).
+ZMK firmware for a Forager keyboard (34-key wireless split, Seeed XIAO nRF52840, Choc v1).
 GitHub Actions builds the firmware on every push.
 
 ## Layers
@@ -8,29 +8,45 @@ GitHub Actions builds the firmware on every push.
 A copy of the ZSA Voyager "Querty (Final)" layout (Oryx layout 4RDoM, revision NoOOxX),
 with Bluetooth keys added on the Gaming layer.
 
-| # | Name | Reached by |
-|---|---|---|
-| 0 | Base | default |
-| 1 | Fn+Num | hold Enter (left inner thumb) |
-| 2 | Sym+Nav | hold Space (right outer thumb), or tap-then-hold N to lock it |
-| 3 | Gaming+BT | tap-then-hold B to lock it |
+How to read the pictures:
 
-To leave a locked layer, double-tap either inner thumb.
+- **Centre:** what a tap does.
+- **Blue, at the bottom:** what holding the key does.
+- **Orange, at the top:** what tap-then-hold does (tap, then press again and keep it
+  down). On B and N it locks the layer named.
+- **▽:** the same as on the Base layer.
+- **Red key:** the key you are holding to reach the layer.
 
-Timing follows the Voyager: a key is a hold only when it is kept down past 200 ms.
+### Base
 
-**Hold keys** (tap for the letter, hold for the action):
+![Base layer](docs/images/base.svg)
 
-| Key | Hold |
-|---|---|
-| S, D, F, C | Alt, Ctrl, Right Shift, Win |
-| J, K, L, `,` | Right Shift, Right Ctrl, Right Alt, Right Win |
-| P | Ctrl+Shift+P |
-| `;` | Right Alt+Space |
-| Tab, Backspace | Ctrl, Shift |
-| F9 (Fn+Num layer) | Shift+F9 |
+### Fn+Num
 
-**Tap-then-hold keys** (tap, then press again and keep it down):
+Hold Enter.
+
+![Fn+Num layer](docs/images/fn-num.svg)
+
+### Sym+Nav
+
+Hold Space, or tap-then-hold N to lock it. On the two inner thumbs, a double-tap
+returns to Base and a single press does nothing.
+
+![Sym+Nav layer](docs/images/sym-nav.svg)
+
+### Gaming+BT
+
+Tap-then-hold B to lock it. Double-tap either inner thumb to return to Base. Hold the
+right outer thumb to switch to the locked Sym+Nav layer.
+
+![Gaming+BT layer](docs/images/gaming-bt.svg)
+
+- **BT 1 to 5:** switch to that paired device.
+- **BT prev, BT next:** step through the paired devices.
+- **USB/BT:** switch output between the cable and Bluetooth.
+- **BT clear:** forget the current device's pairing.
+
+### Tap-then-hold keys
 
 | Key | Tap-then-hold |
 |---|---|
@@ -45,24 +61,9 @@ Timing follows the Voyager: a key is a hold only when it is kept down past 200 m
 These keys wait up to 200 ms after a lone tap to see whether a second one follows.
 Pressing any other key ends the wait at once.
 
-**Bluetooth** (right hand, Gaming+BT layer):
+### Timing
 
-```
-BT 1   BT 2      BT 3      BT 4      BT 5
-       BT prev   BT next   USB/BT
-                           BT clear  Esc
-```
-
-- **BT 1 to 5:** switch to that paired device.
-- **USB/BT:** switch output between the cable and Bluetooth.
-- **BT clear:** forget the current device's pairing.
-
-In the Gaming+BT layer, hold the right outer thumb to switch to the locked Sym+Nav layer.
-
-## Changing the layout
-
-Edit the layout in Oryx, download its source zip, and port the change into
-`config/forager.keymap`. The Bluetooth keys are not in Oryx, so keep them when porting.
+Timing follows the Voyager: a key is a hold only when it is kept down past 200 ms.
 
 ## Build
 
@@ -78,8 +79,13 @@ download the `firmware` artifact. It contains:
 For each half:
 
 1. Plug the half into the PC with a USB-C cable.
-2. Double-press its reset button. A drive named `XIAO-SENSE` (or similar) appears.
+2. Double-press its reset button: the small lever on the underside of the half, near
+   the USB-C port. A drive named `XIAO-SENSE` (or similar) appears.
 3. Copy that half's `.uf2` onto the drive. It reboots by itself when the copy finishes.
+
+Each half must get its own file. If the two are swapped, do the full reset below.
+
+A keymap change only needs the left half flashed.
 
 ## Important: ZMK Studio changes override this keymap
 
@@ -91,3 +97,20 @@ in this repo. After flashing, do one of these so this keymap takes effect:
 - **Full reset:** flash `settings_reset` to **both** halves, then the normal firmware to
   each half again. Then re-pair with each computer and phone. The halves reconnect to each
   other by themselves; if they don't, press reset on both at the same time.
+
+## Pairing a device
+
+1. On the device, remove any old "Forager" entry from its Bluetooth list.
+2. Lock the Gaming+BT layer (tap-then-hold B) and press the BT key for the slot you want.
+3. If the slot was used before, press BT clear.
+4. Pair "Forager" from the device.
+5. Double-tap an inner thumb to return to Base.
+
+The light on the left half blinks after a BT key: yellow for an empty slot waiting to
+pair, blue for connected, red for a paired device that is not connected.
+
+## Changing the layout
+
+Edit the layout in Oryx, download its source zip, and port the change into
+`config/forager.keymap`. The Bluetooth keys are not in Oryx, so keep them when porting.
+Then run `tools/draw-layers.sh` to redraw the pictures above.
