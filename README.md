@@ -65,6 +65,22 @@ Pressing any other key ends the wait at once.
 
 Timing follows the Voyager: a key is a hold only when it is kept down past 200 ms.
 
+### Status light
+
+The light on the left half, near the USB-C port, shows the layer you are on, in the
+Voyager's layer colours:
+
+| Layer | Light |
+|---|---|
+| Base | off |
+| Fn+Num | green |
+| Sym+Nav | yellow |
+| Gaming+BT | red |
+
+The Bluetooth blinks still show after a BT key, then the light returns to the layer
+colour. A locked layer keeps the light on, which uses some extra battery. The colours
+are set in `config/forager.conf`.
+
 ## Build
 
 Push to `main`, or run the workflow manually from the Actions tab. When the run finishes,
